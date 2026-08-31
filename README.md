@@ -40,3 +40,4 @@ Each stage receives the raw input wave, processes it independently, and outputs 
   * Input Resistors: Three 10 kΩ resistors (one connected to the P output, one to the I output, one to the D output). The right legs of all three merge into the inverting `(-)` pin.
   * Feedback Resistor: 10 kΩ
 
+Heres the gdrive link for schematics download:[https://drive.google.com/drive/folders/1wJ8yCslbFdcTkAP8OwQ0kwiKzQkfXFsU?usp=sharing]
