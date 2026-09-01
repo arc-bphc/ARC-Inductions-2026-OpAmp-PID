@@ -1,45 +1,43 @@
-# Op-Amp PID Controller Simulation
+# Analog PID Controller - LTspice Guide
 
-## Project Overview
-This project involves building a Proportional-Integral-Derivative (PID) Controller circuit using Operational Amplifier (Op-Amp) ICs in [Tinkercad](https://www.tinkercad.com/). The goal is to process specific input waveforms and document the signal modifications through each stage of the PID controller.
+This repository contains the configuration settings and circuit architectures required to simulate an analog Proportional-Integral-Derivative (PID) controller using operational amplifiers in LTspice.
 
-## Reference Materials
-Please review the following documentation and tutorials on PID controllers and Operational Amplifiers:
-*   [PID Controller Basics](https://www.youtube.com/watch?v=tFVAaUcOm4I)
-*   [Op-Amp Basics](https://www.youtube.com/watch?v=idJEMYhrIfs)
+## 1. Global Power & Signal Setup
 
-## Hardware Requirements
-*   Op-Amp ICs
-*   Function Generator (for input waveforms)
-*   Oscilloscope (for reading output waveforms)
-*   Assorted Resistors and Capacitors (calculated to achieve P, I, and D behaviors)
+All operational amplifiers (`UniversalOpamp2`) in this circuit share a single set of power rails and a common ground to ensure mathematical accuracy across all stages.
 
-## Testing Parameters
-You must test the circuit using the function generator with the following three input configurations:
+* **Positive Power:** 15V DC source connected to all `V+` (top) pins.
+* **Negative Power:** -15V DC source connected to all `V-` (bottom) pins.
+* **Common Ground:** The non-inverting `(+)` inputs of all op-amps, the negative terminals of all power supplies, and the signal generator must be connected to the global ground.
+* **Signal Routing:** A single voltage source (`V3`) acts as the function generator. Its output branches simultaneously into the P, I, and D input stages.
 
-1.  **Sine Wave Test:**
-    *   Frequency: 100 Hz
-    *   Amplitude: 2.0 V
-    *   DC Offset: 0.0 V
-    *   Function Type: Sine
-2.  **Square Wave Test:**
-    *   Frequency: 50 Hz
-    *   Amplitude: 2.5 V
-    *   DC Offset: 0.0 V
-    *   Function Type: Square
-3.  **Sawtooth/Triangle Wave Test:**
-    *   Frequency: 100 Hz
-    *   Amplitude: 2.0 V
-    *   DC Offset: 0.0 V
-    *   Function Type: Triangle
+## 2. Function Generator Configurations
 
-## Deliverables
-For each of the three test inputs, you must measure the waveform on the oscilloscope after it passes through:
-1.  The Proportional (P) stage individually.
-2.  The Integral (I) stage individually.
-3.  The Derivative (D) stage individually.
-4.  The final, combined PID output.
+Right-click the input voltage source (`V3`) and click **Advanced** to set up the test waveforms.
 
-## Submission:
-* Compile the oscilloscope screenshots into a single Word Document. Ensure every image is properly labeled with the input type (Sine, Square, Triangle) and the corresponding circuit stage (P, I, D, or combined PID, also add in your tinkercad link.
-* Follow the submission guidelines on the main repository.
+| Waveform Type | LTspice Mode | Required Parameters |
+| :--- | :--- | :--- |
+| **100 Hz Sine** | `SINE` | DC offset = `0`, Amplitude = `2`, Freq = `100` |
+| **50 Hz Square** | `PULSE` | Vinitial = `-2.5`, Von = `2.5`, Trise = `0.0001`, Tfall = `0.0001`, Ton = `0.01`, Tperiod = `0.02`, Tdelay = `0` |
+| **100 Hz Triangle** | `PULSE` | Vinitial = `-2`, Von = `2`, Trise = `0.005`, Tfall = `0.005`, Ton = `0`, Tperiod = `0.01`, Tdelay = `0` |
+
+## 3. Circuit Stage Architectures
+
+Each stage receives the raw input wave, processes it independently, and outputs the result to the final summing amplifier.
+
+* **Proportional (P) Stage:** Inverting amplifier.
+  * Input Resistor: 10 kΩ
+  * Feedback Resistor: 10 kΩ
+* **Integral (I) Stage:** Active integrator with anti-drift protection.
+  * Input Resistor: 15 kΩ
+  * Feedback Capacitor: 0.1 µF
+  * Anti-Drift Resistor: 1 MΩ (placed perfectly parallel to the feedback capacitor)
+* **Derivative (D) Stage:** Practical differentiator with high-frequency filtering.
+  * Input Damping Resistor: 100 Ω (in series with the capacitor)
+  * Input Capacitor: 0.1 µF
+  * Feedback Resistor: 15 kΩ
+* **Final PID Summing Stage:** 4th op-amp configured as a 3-channel inverting summer.
+  * Input Resistors: Three 10 kΩ resistors (one connected to the P output, one to the I output, one to the D output). The right legs of all three merge into the inverting `(-)` pin.
+  * Feedback Resistor: 10 kΩ
+
+Heres the gdrive link for schematics download:[https://drive.google.com/drive/folders/1wJ8yCslbFdcTkAP8OwQ0kwiKzQkfXFsU?usp=sharing]
