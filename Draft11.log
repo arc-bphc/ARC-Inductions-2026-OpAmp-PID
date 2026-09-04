@@ -1,0 +1,15 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\rahul\OneDrive\Documents\LTspice\Draft11.net
+Start Time: Fri Sep  4 23:35:14 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.051 seconds.
+
+Files loaded:
+C:\Users\rahul\OneDrive\Documents\LTspice\Draft11.net
+C:\Users\rahul\AppData\Local\LTspice\lib\sub\UniversalOpAmp2.lib
+
